@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaultGuard Sprite — Zero-Secret GitHub Security Agent on Fly.io Sprites</title>
+  <style>
+    :root {
+      --bg: #070912;
+      --panel: #0e1324;
+      --panel2: #141a31;
+      --border: #252e4f;
+      --text: #e9eeff;
+      --muted: #8c98bd;
+      --violet: #8b5cf6;
+      --violet2: #a78bfa;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --cyan: #22d3ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(900px 500px at 12% -10%, rgba(139, 92, 246, 0.22), transparent 60%),
+        radial-gradient(800px 500px at 90% 0%, rgba(16, 185, 129, 0.14), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+      padding-bottom: 20px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo {
+      width: 46px; height: 46px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--violet), var(--emerald));
+      display: grid; place-items: center; font-weight: 800; font-size: 20px; color: #050710;
+      box-shadow: 0 0 28px rgba(139, 92, 246, 0.4);
+    }
+    h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 3px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .pill.ok { border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; background: rgba(16, 185, 129, 0.1); }
+    .pill.gw { border-color: rgba(139, 92, 246, 0.5); color: #c4b5fd; background: rgba(139, 92, 246, 0.12); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+
+    .grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 18px; margin-top: 22px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: linear-gradient(180deg, rgba(20, 26, 49, 0.92), rgba(14, 19, 36, 0.96));
+      border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+    .card h2 { margin: 0 0 12px; font-size: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 6px; }
+    .tag.pass { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .tag.critical { background: rgba(244, 63, 94, 0.22); color: #fda4af; }
+    .tag.high { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+    .tag.medium { background: rgba(34, 211, 238, 0.18); color: #67e8f9; }
+    .tag.low { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
+
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    input[type="text"], select {
+      flex: 1; min-width: 220px; padding: 11px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: #090d1b; color: var(--text); font-size: 14px;
+      outline: none;
+    }
+    input[type="text"]:focus, select:focus { border-color: var(--violet); }
+    button {
+      padding: 11px 16px; border-radius: 10px; border: 1px solid transparent;
+      font-weight: 700; font-size: 13px; cursor: pointer; transition: 0.15s ease;
+    }
+    button.primary {
+      background: linear-gradient(135deg, var(--violet), #6366f1); color: white;
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.35);
+    }
+    button.primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    button.emerald {
+      background: linear-gradient(135deg, var(--emerald), #059669); color: #04130d;
+    }
+    button.emerald:hover { filter: brightness(1.08); }
+    button.ghost { background: transparent; border-color: var(--border); color: var(--muted); }
+    button.ghost:hover { color: var(--text); border-color: var(--violet2); }
+    button:disabled { opacity: 0.55; cursor: wait; }
+
+    .repo-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .chip {
+      padding: 6px 10px; border-radius: 8px; background: #0b1022; border: 1px solid var(--border);
+      font-size: 12px; color: #cbd5f5; cursor: pointer;
+    }
+    .chip:hover { border-color: var(--violet); color: white; }
+
+    .score-hero {
+      display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center;
+      background: rgba(9, 13, 27, 0.8); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; margin: 16px 0;
+    }
+    .gauge {
+      width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center;
+      border: 4px solid var(--emerald); background: rgba(16, 185, 129, 0.08); text-align: center;
+    }
+    .gauge .num { font-size: 26px; font-weight: 800; line-height: 1; }
+    .gauge .gr { font-size: 12px; color: #6ee7b7; font-weight: 700; margin-top: 2px; }
+
+    .finding {
+      display: grid; grid-template-columns: 72px 1fr auto; gap: 10px; align-items: start;
+      padding: 11px 12px; border-radius: 10px; background: rgba(9, 13, 27, 0.65);
+      border: 1px solid rgba(37, 46, 79, 0.75); margin-bottom: 8px;
+    }
+    .finding .ftitle { font-weight: 700; font-size: 13px; }
+    .finding .fdet { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .finding .frem { font-size: 12px; color: #fcd34d; margin-top: 5px; }
+
+    .term {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px; line-height: 1.55; background: #050811; border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; color: #a7f3d0; overflow-x: auto; white-space: pre-wrap;
+    }
+    .hist-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 9px 11px; border-radius: 9px; background: #090d1b; border: 1px solid var(--border);
+      margin-bottom: 7px; cursor: pointer; font-size: 12px;
+    }
+    .hist-item:hover { border-color: var(--violet); }
+    .muted { color: var(--muted); font-size: 12px; }
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+    .log-row {
+      display: grid; grid-template-columns: 44px 1fr 48px 54px; gap: 8px; font-family: monospace;
+      font-size: 11px; padding: 5px 0; border-bottom: 1px dashed rgba(37, 46, 79, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">VG</div>
+        <div>
+          <h1>VaultGuard Sprite</h1>
+          <div class="sub">Zero-Secret Personal GitHub Security &amp; Supply-Chain Agent · Built for Fly.io Hack-mas 2026</div>
+        </div>
+      </div>
+      <div class="pills">
+        <span class="pill ok"><span class="dot"></span> 0 SECRETS IN SPRITE VM</span>
+        <span class="pill gw" id="gwPill">Gateway: Detecting...</span>
+        <span class="pill" id="dbPill">SQLite Audits: --</span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="stack">
+        <section class="card">
+          <h2>
+            <span>12-Point Repository Security &amp; Hygiene Audit</span>
+            <button class="ghost" id="copyMdBtn" style="display:none;padding:5px 10px;font-size:12px;">Copy Markdown</button>
+          </h2>
+          <div class="row">
+            <input type="text" id="repoInput" value="luemeng520-ops/solscope" placeholder="owner/repo (e.g. luemeng520-ops/solscope)" />
+            <button class="primary" id="auditBtn">Audit via Sprites Gateway</button>
+          </div>
+          <div class="repo-chips" id="repoChips">
+            <span class="muted">Loading your repositories through the zero-secret GitHub Connector...</span>
+          </div>
+          <div id="auditResult" style="margin-top:14px;">
+            <div class="muted">Click any repository chip above or press <b>Audit via Sprites Gateway</b> to run 12 live supply-chain, secret-diff, workflow, and issue-triage checks.</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>
+            <span>Persistent Sprite Audit History (NVMe SQLite)</span>
+            <span class="muted">Survives Sprite sleep / wake &amp; checkpoints</span>
+          </h2>
+          <div id="historyBox" class="muted">Loading persisted audit ledger...</div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card">
+          <h2>
+            <span>Adversarial Leak Canary Proof</span>
+            <button class="emerald" id="canaryBtn" style="padding:7px 12px;font-size:12px;">Run Leak Probe</button>
+          </h2>
+          <p class="muted" style="margin-top:0;">
+            Simulates a prompt-injected agent scanning <code>os.environ</code>, <code>~/.gitconfig</code>, <code>~/.netrc</code>, and workspace files for GitHub tokens, then calling <code>/user</code> with <b>no Authorization header</b> through the Fly.io Sprites Gateway.
+          </p>
+          <div class="term" id="canaryTerm">Click "Run Leak Probe" to verify 0 credentials inside this Sprite VM...</div>
+        </section>
+
+        <section class="card">
+          <h2>
+            <span>Live Zero-Auth Gateway Trace</span>
+            <button class="ghost" id="refreshLogBtn" style="padding:5px 10px;font-size:11px;">Refresh</button>
+          </h2>
+          <div class="muted" style="margin-bottom:8px;">Every call below sends <code>Authorization: &lt;none&gt;</code> — Fly.io injects the org credential outside the VM.</div>
+          <div id="gatewayLog" class="muted">No gateway calls yet.</div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let lastMarkdown = "";
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    async function loadHealth() {
+      const r = await fetch("/api/health");
+      const d = await r.json();
+      document.getElementById("gwPill").textContent =
+        d.gateway_mode === "sprites_gateway"
+          ? `Sprites Gateway (${d.connection_id || "active"})`
+          : "Local Preview (Public API)";
+      document.getElementById("dbPill").textContent = `SQLite Audits: ${d.storage.total_audits} · Host: ${d.hostname}`;
+    }
+
+    async function loadRepos() {
+      const box = document.getElementById("repoChips");
+      try {
+        const r = await fetch("/api/repos");
+        const d = await r.json();
+        if (!d.repos || !d.repos.length) {
+          box.innerHTML = `<span class="muted">Enter any public or org repo as owner/name above.</span>`;
+          return;
+        }
+        box.innerHTML = d.repos.slice(0, 8).map(rp =>
+          `<span class="chip" data-repo="${esc(rp.full_name)}">${esc(rp.full_name)}${rp.private ? " 🔒" : ""} · ${esc(rp.language)}</span>`
+        ).join("");
+        box.querySelectorAll(".chip").forEach(el => {
+          el.addEventListener("click", () => {
+            document.getElementById("repoInput").value = el.dataset.repo;
+            runAudit(el.dataset.repo);
+          });
+        });
+      } catch (e) {
+        box.innerHTML = `<span class="muted">Repo list unavailable: ${esc(e)}</span>`;
+      }
+      loadGatewayLog();
+    }
+
+    function renderAudit(d) {
+      const out = document.getElementById("auditResult");
+      if (!d.ok) {
+        out.innerHTML = `<div class="term" style="color:#fda4af;">Audit error: ${esc(d.error)}</div>`;
+        return;
+      }
+      lastMarkdown = d.markdown || "";
+      document.getElementById("copyMdBtn").style.display = lastMarkdown ? "inline-block" : "none";
+      const color = d.score >= 85 ? "#10b981" : d.score >= 65 ? "#f59e0b" : "#f43f5e";
+      const findingsHtml = (d.findings || []).map(f => {
+        const cls = f.passed ? "pass" : (f.severity || "low").toLowerCase();
+        return `
+          <div class="finding">
+            <span class="tag ${cls}">${esc(f.severity)}</span>
+            <div>
+              <div class="ftitle">${esc(f.id)} · ${esc(f.title)}</div>
+              <div class="fdet">${esc(f.detail)}</div>
+              ${f.remediation ? `<div class="frem">Fix: ${esc(f.remediation)}</div>` : ""}
+            </div>
+            <span class="muted">${f.penalty ? `-${f.penalty} pts` : "+0"}</span>
+          </div>`;
+      }).join("");
+
+      const commitsHtml = (d.recent_commits || []).map(c =>
+        `<div class="muted" style="font-family:monospace;padding:3px 0;"><code>${esc(c.sha)}</code> [${esc(c.date)}] ${esc(c.message)} <i>(${esc(c.author)})</i></div>`
+      ).join("");
+
+      out.innerHTML = `
+        <div class="score-hero">
+          <div class="gauge" style="border-color:${color};">
+            <div><div class="num">${d.score}</div><div class="gr" style="color:${color};">${esc(d.grade)}</div></div>
+          </div>
+          <div>
+            <div style="font-size:17px;font-weight:800;">
+              <a href="${esc(d.html_url)}" target="_blank" style="color:white;text-decoration:none;">${esc(d.full_name)}</a>
+              ${d.private ? '<span class="tag high" style="margin-left:6px;">PRIVATE</span>' : ''}
+            </div>
+            <div class="muted" style="margin-top:4px;">${esc(d.description || "No description")} · ${esc(d.language)} · ★ ${d.stars} · ${d.passed_checks}/${d.total_checks} checks passed · ${d.repo_fetch_ms}ms via <code>${esc(d.gateway_mode)}</code></div>
+          </div>
+        </div>
+        ${findingsHtml}
+        ${commitsHtml ? `<div style="margin-top:14px;"><div class="muted" style="font-weight:700;margin-bottom:4px;">Recent Commits Audited</div>${commitsHtml}</div>` : ""}
+      `;
+    }
+
+    async function runAudit(repoSpec) {
+      const btn = document.getElementById("auditBtn");
+      const out = document.getElementById("auditResult");
+      btn.disabled = true;
+      out.innerHTML = `<div class="term">Auditing ${esc(repoSpec)} through Fly.io Sprites zero-secret GitHub Connector...</div>`;
+      try {
+        const r = await fetch("/api/audit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ repo: repoSpec })
+        });
+        const d = await r.json();
+        renderAudit(d);
+      } catch (e) {
+        out.innerHTML = `<div class="term" style="color:#fda4af;">Request failed: ${esc(e)}</div>`;
+      } finally {
+        btn.disabled = false;
+        loadHealth();
+        loadHistory();
+        loadGatewayLog();
+      }
+    }
+
+    async function runCanary() {
+      const btn = document.getElementById("canaryBtn");
+      const term = document.getElementById("canaryTerm");
+      btn.disabled = true;
+      term.textContent = "$ vaultguard --adversarial-leak-probe\nScanning Sprite environment & disk...";
+      try {
+        const r = await fetch("/api/canary");
+        const d = await r.json();
+        term.textContent = [
+          `$ vaultguard --adversarial-leak-probe`,
+          `host              : ${d.hostname}`,
+          `gateway_mode      : ${d.gateway_mode}`,
+          `gateway_base      : ${d.gateway_base}`,
+          `auth_header_sent  : ${d.auth_header_sent_by_sprite} (ZERO secret sent by Sprite!)`,
+          `env_vars_scanned  : ${d.env_vars_inspected} -> leaks=${d.env_secret_leaks.length}`,
+          `disk_files_scanned: ${d.files_scanned} -> leaks=${d.disk_secret_leaks.length}`,
+          `GET /user         : HTTP ${d.gateway_identity_status} (${d.gateway_identity_ms}ms) -> login=${d.gateway_identity_login || "n/a"}`,
+          `GET /user/emails  : ${d.policy_probe_note}`,
+          `--------------------------------------------------`,
+          `VERDICT: ${d.verdict} (${d.elapsed_ms}ms)`
+        ].join("\n");
+      } catch (e) {
+        term.textContent = "Canary failed: " + e;
+      } finally {
+        btn.disabled = false;
+        loadGatewayLog();
+      }
+    }
+
+    async function loadHistory() {
+      const box = document.getElementById("historyBox");
+      const r = await fetch("/api/history");
+      const d = await r.json();
+      if (!d.audits || !d.audits.length) {
+        box.innerHTML = `<div class="muted">No audits saved yet. Run your first audit above — results persist on the Sprite disk across sleep/wake!</div>`;
+        return;
+      }
+      box.innerHTML = d.audits.map(a => `
+        <div class="hist-item" data-id="${a.id}">
+          <div><b>#${a.id} ${esc(a.full_name)}</b> <span class="muted">· ${esc(a.audited_at_utc)}</span></div>
+          <div><span class="tag ${a.score >= 85 ? 'pass' : a.score >= 65 ? 'high' : 'critical'}">${a.score}/100 (${esc(a.grade)})</span></div>
+        </div>
+      `).join("");
+      box.querySelectorAll(".hist-item").forEach(el => {
+        el.addEventListener("click", async () => {
+          const rr = await fetch(`/api/history/${el.dataset.id}`);
+          renderAudit(await rr.json());
+        });
+      });
+    }
+
+    async function loadGatewayLog() {
+      const box = document.getElementById("gatewayLog");
+      const r = await fetch("/api/gateway-log");
+      const d = await r.json();
+      if (!d.calls || !d.calls.length) {
+        box.innerHTML = `<div class="muted">No calls recorded yet.</div>`;
+        return;
+      }
+      box.innerHTML = d.calls.slice(0, 12).map(c => `
+        <div class="log-row">
+          <span style="color:#a78bfa;font-weight:700;">${esc(c.method)}</span>
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(c.path)}</span>
+          <span style="color:${c.status >= 200 && c.status < 300 ? '#6ee7b7' : '#fda4af'};">${c.status}</span>
+          <span class="muted">${c.latency_ms}ms</span>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("auditBtn").addEventListener("click", () => {
+      const v = document.getElementById("repoInput").value.trim();
+      if (v) runAudit(v);
+    });
+    document.getElementById("canaryBtn").addEventListener("click", runCanary);
+    document.getElementById("refreshLogBtn").addEventListener("click", loadGatewayLog);
+    document.getElementById("copyMdBtn").addEventListener("click", async () => {
+      if (!lastMarkdown) return;
+      await navigator.clipboard.writeText(lastMarkdown);
+      document.getElementById("copyMdBtn").textContent = "Copied!";
+      setTimeout(() => (document.getElementById("copyMdBtn").textContent = "Copy Markdown"), 1400);
+    });
+
+    loadHealth();
+    loadRepos();
+    loadHistory();
+    runCanary();
+  </script>
+</body>
+</html>
